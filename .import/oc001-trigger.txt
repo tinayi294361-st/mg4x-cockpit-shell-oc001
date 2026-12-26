@@ -1,0 +1,2 @@
+OC-001 offline prototype import trigger
+zip sha256: 0afc2d91b67f4be4db42644047ef3b903acb4e7727f15532bcbfd2afc9a05ed6
