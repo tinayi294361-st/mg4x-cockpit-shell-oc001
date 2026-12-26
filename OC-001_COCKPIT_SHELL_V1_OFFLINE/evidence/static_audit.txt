@@ -1,0 +1,65 @@
+PASS xml manifest parses
+PASS no uses-permission
+PASS no permission element
+PASS no queries element
+PASS exactly one activity
+PASS no service
+PASS no receiver
+PASS no provider
+PASS no activity-alias
+PASS exactly one intent-filter
+PASS application present
+PASS allowBackup=false
+PASS debuggable=false
+PASS usesCleartextTraffic=false
+PASS activity is MainActivity
+PASS activity exported=true
+PASS only MAIN action
+PASS only LAUNCHER category (no HOME)
+PASS manifest has no CATEGORY_HOME
+PASS manifest has no ROLE_HOME
+PASS navigation target package is empty (DEVICE_UNVERIFIED)
+PASS media target package is empty (DEVICE_UNVERIFIED)
+PASS source excludes CATEGORY_HOME
+PASS source excludes ROLE_HOME
+PASS source excludes ACTION_BOOT_COMPLETED
+PASS source excludes AccessibilityService
+PASS source excludes NotificationListenerService
+PASS source excludes DeviceAdminReceiver
+PASS source excludes MediaProjection
+PASS source excludes WebView
+PASS source excludes registerReceiver
+PASS source excludes bindService
+PASS source excludes startService
+PASS source excludes startForegroundService
+PASS source excludes getSharedPreferences
+PASS source excludes openFileOutput
+PASS source excludes SQLiteDatabase
+PASS source excludes HttpURLConnection
+PASS source excludes java.net.
+PASS source excludes okhttp
+PASS source excludes retrofit
+PASS source excludes PackageManager.queryIntentActivities
+PASS source excludes QUERY_ALL_PACKAGES
+PASS source excludes startActivityForResult
+PASS source includes no INTERNET permission
+PASS source uses EntryPolicy fail-closed gate
+PASS source calls getLaunchIntentForPackage only after policy
+PASS no third-party java imports
+PASS aapt2 badging evidence exists
+PASS badging has no uses-permission
+PASS badging has no debug flag
+PASS badging package correct
+PASS badging minSdk 30
+PASS badging targetSdk 30
+PASS badging launchable MainActivity
+PASS manifest dump evidence exists
+PASS merged manifest dump has no service tag
+PASS merged manifest dump has no receiver tag
+PASS merged manifest dump has no provider tag
+PASS merged manifest dump has no uses-permission tag
+PASS apk exists
+PASS apk checksum file exists
+STATIC_AUDIT_TOTAL=62
+STATIC_AUDIT_PASSED=62
+STATIC_AUDIT_FAILED=0

@@ -1,0 +1,42 @@
+PASS null target denied
+PASS null target reason
+PASS unverified package empty
+PASS empty target denied
+PASS empty target reason
+PASS empty target no package
+PASS whitespace normalized empty
+PASS whitespace denied
+PASS package trimmed
+PASS invalid denied: maps
+PASS invalid denied: .com.example.maps
+PASS invalid denied: com..example.maps
+PASS invalid denied: com.example.
+PASS invalid denied: 1com.example.maps
+PASS invalid denied: com.example.maps-extra
+PASS invalid denied: com.example.maps extra
+PASS invalid denied: com.example.maps/evil
+PASS invalid denied: com.example.maps:1
+PASS valid nav allowed
+PASS valid nav ready
+PASS valid nav package
+PASS valid nav message is request only
+PASS valid media allowed
+PASS valid media package
+PASS no launch intent denied
+PASS no launch intent reason
+PASS launch failed denied
+PASS launch failed reason
+PASS launch failed message
+PASS battery null unknown
+PASS battery negative unknown
+PASS battery over 100 unknown
+PASS battery zero not charging
+PASS battery 100 charging
+PASS battery charging unknown
+PASS clock time
+PASS clock date
+PASS leap day time
+PASS leap day date
+CORE_TESTS_TOTAL=39
+CORE_TESTS_PASSED=39
+CORE_TESTS_FAILED=0

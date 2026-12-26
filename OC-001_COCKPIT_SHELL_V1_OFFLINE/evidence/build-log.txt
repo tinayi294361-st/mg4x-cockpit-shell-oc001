@@ -1,0 +1,130 @@
+== toolchain ==
+build_time_utc=2026-12-26T17:45:05Z
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+javac 17.0.21.1
+Android Asset Packaging Tool (aapt) 2.19-9306103
+D8 3.3.20-dev+aosp5 (build 2714f272b6761c13e00701b4a7cadf6f0e99d153 from go/r8bot (luci-r8-custom-ci-xenial-37-aihh))
+0.9
+android_jar=/home/user/tools/android-sdk/platforms/android-33/android.jar
+build_tools=/home/user/tools/android-sdk/build-tools/33.0.1
+== pure-Java core tests ==
+PASS null target denied
+PASS null target reason
+PASS unverified package empty
+PASS empty target denied
+PASS empty target reason
+PASS empty target no package
+PASS whitespace normalized empty
+PASS whitespace denied
+PASS package trimmed
+PASS invalid denied: maps
+PASS invalid denied: .com.example.maps
+PASS invalid denied: com..example.maps
+PASS invalid denied: com.example.
+PASS invalid denied: 1com.example.maps
+PASS invalid denied: com.example.maps-extra
+PASS invalid denied: com.example.maps extra
+PASS invalid denied: com.example.maps/evil
+PASS invalid denied: com.example.maps:1
+PASS valid nav allowed
+PASS valid nav ready
+PASS valid nav package
+PASS valid nav message is request only
+PASS valid media allowed
+PASS valid media package
+PASS no launch intent denied
+PASS no launch intent reason
+PASS launch failed denied
+PASS launch failed reason
+PASS launch failed message
+PASS battery null unknown
+PASS battery negative unknown
+PASS battery over 100 unknown
+PASS battery zero not charging
+PASS battery 100 charging
+PASS battery charging unknown
+PASS clock time
+PASS clock date
+PASS leap day time
+PASS leap day date
+CORE_TESTS_TOTAL=39
+CORE_TESTS_PASSED=39
+CORE_TESTS_FAILED=0
+== compile resources ==
+== link resources and generate R.java ==
+R_JAVA=/home/user/Doubao/chats/38461911638377730/MG4X-GLOBAL-OPEN-SOURCE-LAB-001/14-INDEPENDENT-PROTOTYPES/OC-001_COCKPIT_SHELL_V1_OFFLINE/build/gen/com/mg4x/lab/cockpitshell/offline/R.java
+== compile app java ==
+== dex ==
+== package, align, sign ==
+== verify artifact ==
+== sha256 ==
+e32ce6054b18a2d9e55d0a9091270a945f832f6a88ccb32fef0d4350f9651c79  MG4X_CockpitShell_Offline_0.1.0.apk
+== static audit ==
+PASS xml manifest parses
+PASS no uses-permission
+PASS no permission element
+PASS no queries element
+PASS exactly one activity
+PASS no service
+PASS no receiver
+PASS no provider
+PASS no activity-alias
+PASS exactly one intent-filter
+PASS application present
+PASS allowBackup=false
+PASS debuggable=false
+PASS usesCleartextTraffic=false
+PASS activity is MainActivity
+PASS activity exported=true
+PASS only MAIN action
+PASS only LAUNCHER category (no HOME)
+PASS manifest has no CATEGORY_HOME
+PASS manifest has no ROLE_HOME
+PASS navigation target package is empty (DEVICE_UNVERIFIED)
+PASS media target package is empty (DEVICE_UNVERIFIED)
+PASS source excludes CATEGORY_HOME
+PASS source excludes ROLE_HOME
+PASS source excludes ACTION_BOOT_COMPLETED
+PASS source excludes AccessibilityService
+PASS source excludes NotificationListenerService
+PASS source excludes DeviceAdminReceiver
+PASS source excludes MediaProjection
+PASS source excludes WebView
+PASS source excludes registerReceiver
+PASS source excludes bindService
+PASS source excludes startService
+PASS source excludes startForegroundService
+PASS source excludes getSharedPreferences
+PASS source excludes openFileOutput
+PASS source excludes SQLiteDatabase
+PASS source excludes HttpURLConnection
+PASS source excludes java.net.
+PASS source excludes okhttp
+PASS source excludes retrofit
+PASS source excludes PackageManager.queryIntentActivities
+PASS source excludes QUERY_ALL_PACKAGES
+PASS source excludes startActivityForResult
+PASS source includes no INTERNET permission
+PASS source uses EntryPolicy fail-closed gate
+PASS source calls getLaunchIntentForPackage only after policy
+PASS no third-party java imports
+PASS aapt2 badging evidence exists
+PASS badging has no uses-permission
+PASS badging has no debug flag
+PASS badging package correct
+PASS badging minSdk 30
+PASS badging targetSdk 30
+PASS badging launchable MainActivity
+PASS manifest dump evidence exists
+PASS merged manifest dump has no service tag
+PASS merged manifest dump has no receiver tag
+PASS merged manifest dump has no provider tag
+PASS merged manifest dump has no uses-permission tag
+PASS apk exists
+PASS apk checksum file exists
+STATIC_AUDIT_TOTAL=62
+STATIC_AUDIT_PASSED=62
+STATIC_AUDIT_FAILED=0
+DONE: /home/user/Doubao/chats/38461911638377730/MG4X-GLOBAL-OPEN-SOURCE-LAB-001/14-INDEPENDENT-PROTOTYPES/OC-001_COCKPIT_SHELL_V1_OFFLINE/dist/MG4X_CockpitShell_Offline_0.1.0.apk
