@@ -1,0 +1,30 @@
+name: Import OC-001 snapshot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.import/oc001-trigger.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download and verify OC-001 snapshot
+        run: |
+          curl -fL --retry 5 --retry-all-errors --retry-delay 3 -o /tmp/oc001.zip 'https://aka.doubaocdn.com/s/7p10vVG6S3'
+          echo '0afc2d91b67f4be4db42644047ef3b903acb4e7727f15532bcbfd2afc9a05ed6  /tmp/oc001.zip' | sha256sum -c -
+          unzip -q /tmp/oc001.zip -d .
+          test -f OC-001_COCKPIT_SHELL_V1_OFFLINE/dist/MG4X_CockpitShell_Offline_0.1.0.apk
+          (cd OC-001_COCKPIT_SHELL_V1_OFFLINE/dist && sha256sum -c SHA256SUMS.txt)
+      - name: Commit imported snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add OC-001_COCKPIT_SHELL_V1_OFFLINE
+          if git diff --cached --quiet; then echo 'no changes'; else git commit -m 'Import OC-001 offline prototype snapshot (source, tests, evidence, research APK)' && git push; fi
