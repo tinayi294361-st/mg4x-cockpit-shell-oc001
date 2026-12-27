@@ -16,17 +16,28 @@ PASS invalid denied: com.example.maps-extra
 PASS invalid denied: com.example.maps extra
 PASS invalid denied: com.example.maps/evil
 PASS invalid denied: com.example.maps:1
+PASS invalid denied: com.1example.maps
+PASS invalid denied: com.example.1maps
+PASS invalid denied: com.example._private
+PASS invalid denied: package longer than 255
 PASS valid nav allowed
 PASS valid nav ready
 PASS valid nav package
 PASS valid nav message is request only
 PASS valid media allowed
 PASS valid media package
+PASS valid mixed case allowed
+PASS valid mixed case ready
+PASS valid mixed case preserved
 PASS no launch intent denied
 PASS no launch intent reason
 PASS launch failed denied
 PASS launch failed reason
 PASS launch failed message
+PASS self package denied
+PASS self package invalid reason
+PASS self package not forwarded
+PASS null self package does not block other target
 PASS battery null unknown
 PASS battery negative unknown
 PASS battery over 100 unknown
@@ -37,6 +48,10 @@ PASS clock time
 PASS clock date
 PASS leap day time
 PASS leap day date
-CORE_TESTS_TOTAL=39
-CORE_TESTS_PASSED=39
+PASS next minute at exact minute
+PASS next minute at 30s
+PASS next minute subsecond
+PASS next minute end of day
+CORE_TESTS_TOTAL=54
+CORE_TESTS_PASSED=54
 CORE_TESTS_FAILED=0

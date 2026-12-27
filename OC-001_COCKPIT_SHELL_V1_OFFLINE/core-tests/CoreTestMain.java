@@ -17,8 +17,10 @@ public final class CoreTestMain {
         testInvalidPackagesFailClosed();
         testValidPackagesOnlyReturnLaunchRequest();
         testExplicitFailureDecisions();
+        testSelfTargetRejected();
         testBatteryHonesty();
         testClockFormatting();
+        testNextMinuteScheduling();
         System.out.println("CORE_TESTS_TOTAL=" + total);
         System.out.println("CORE_TESTS_PASSED=" + (total - failed));
         System.out.println("CORE_TESTS_FAILED=" + failed);
@@ -51,7 +53,8 @@ public final class CoreTestMain {
         String[] invalid = {
                 "maps", ".com.example.maps", "com..example.maps", "com.example.",
                 "1com.example.maps", "com.example.maps-extra", "com.example.maps extra",
-                "com.example.maps/evil", "com.example.maps:1"
+                "com.example.maps/evil", "com.example.maps:1",
+                "com.1example.maps", "com.example.1maps", "com.example._private"
         };
         for (String packageName : invalid) {
             EntryDecision decision = EntryPolicy.evaluate(
@@ -61,6 +64,13 @@ public final class CoreTestMain {
                             && decision.getAvailability() == EntryAvailability.TARGET_INVALID
                             && decision.getPackageName().isEmpty());
         }
+        String tooLong = "com." + "a".repeat(260);
+        EntryDecision longDecision = EntryPolicy.evaluate(
+                TargetConfig.withVerifiedPackage("地图", tooLong));
+        check("invalid denied: package longer than 255",
+                !longDecision.isLaunchAllowed()
+                        && longDecision.getAvailability() == EntryAvailability.TARGET_INVALID
+                        && longDecision.getPackageName().isEmpty());
     }
 
     private static void testValidPackagesOnlyReturnLaunchRequest() {
@@ -76,6 +86,12 @@ public final class CoreTestMain {
                 TargetConfig.withVerifiedPackage("音乐", "com.example.music_player2"));
         check("valid media allowed", media.isLaunchAllowed());
         check("valid media package", "com.example.music_player2".equals(media.getPackageName()));
+
+        EntryDecision mixedCase = EntryPolicy.evaluate(
+                TargetConfig.withVerifiedPackage("地图", "Com.Example2.Maps_3"));
+        check("valid mixed case allowed", mixedCase.isLaunchAllowed());
+        check("valid mixed case ready", mixedCase.getAvailability() == EntryAvailability.READY);
+        check("valid mixed case preserved", "Com.Example2.Maps_3".equals(mixedCase.getPackageName()));
     }
 
     private static void testExplicitFailureDecisions() {
@@ -86,6 +102,20 @@ public final class CoreTestMain {
         check("launch failed denied", !failed.isLaunchAllowed());
         check("launch failed reason", failed.getAvailability() == EntryAvailability.LAUNCH_FAILED);
         check("launch failed message", failed.getMessage().contains("保持原状态"));
+    }
+
+    private static void testSelfTargetRejected() {
+        String self = "com.mg4x.lab.cockpitshell.offline";
+        EntryDecision selfDecision = EntryPolicy.evaluate(
+                TargetConfig.withVerifiedPackage("地图", self), self);
+        check("self package denied", !selfDecision.isLaunchAllowed());
+        check("self package invalid reason",
+                selfDecision.getAvailability() == EntryAvailability.TARGET_INVALID);
+        check("self package not forwarded", selfDecision.getPackageName().isEmpty());
+
+        EntryDecision nullSelf = EntryPolicy.evaluate(
+                TargetConfig.withVerifiedPackage("地图", "com.example.maps"), null);
+        check("null self package does not block other target", nullSelf.isLaunchAllowed());
     }
 
     private static void testBatteryHonesty() {
@@ -108,6 +138,21 @@ public final class CoreTestMain {
         LocalDateTime midnight = LocalDateTime.of(2024, 2, 29, 0, 0);
         check("leap day time", "00:00".equals(ClockText.time(midnight)));
         check("leap day date", "2月29日 星期四".equals(ClockText.date(midnight)));
+    }
+
+    private static void testNextMinuteScheduling() {
+        check("next minute at exact minute",
+                60_000L == ClockText.millisUntilNextMinute(
+                        LocalDateTime.of(2026, 12, 27, 12, 0, 0)));
+        check("next minute at 30s",
+                30_000L == ClockText.millisUntilNextMinute(
+                        LocalDateTime.of(2026, 12, 27, 12, 0, 30)));
+        check("next minute subsecond",
+                500L == ClockText.millisUntilNextMinute(
+                        LocalDateTime.of(2026, 12, 27, 12, 0, 59, 500_000_000)));
+        check("next minute end of day",
+                1L == ClockText.millisUntilNextMinute(
+                        LocalDateTime.of(2026, 12, 27, 23, 59, 59, 999_000_000)));
     }
 
     private static void check(String name, boolean condition) {

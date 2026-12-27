@@ -19,7 +19,7 @@ import com.mg4x.lab.cockpitshell.offline.core.TargetConfig;
 import java.time.LocalDateTime;
 
 /**
- * One-screen, non-HOME, zero-permission offline prototype.
+ * One-screen, non-HOME, zero-permission offline prototype (0.2.0).
  *
  * <p>It displays local clock/date and observed battery percentage only. Any
  * external app launch is denied unless a verified package is supplied by
@@ -27,14 +27,13 @@ import java.time.LocalDateTime;
  * DEVICE_UNVERIFIED build.</p>
  */
 public class MainActivity extends Activity {
-    private static final long CLOCK_TICK_MS = 30_000L;
-
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable clockTick = new Runnable() {
         @Override
         public void run() {
-            refreshObservedStatus();
-            handler.postDelayed(this, CLOCK_TICK_MS);
+            LocalDateTime now = LocalDateTime.now();
+            refreshObservedStatus(now);
+            handler.postDelayed(this, ClockText.millisUntilNextMinute(now));
         }
     };
 
@@ -98,7 +97,7 @@ public class MainActivity extends Activity {
 
     private void renderConfiguredState(TargetConfig target, TextView statusView,
                                        String unverifiedFallback) {
-        EntryDecision decision = EntryPolicy.evaluate(target);
+        EntryDecision decision = EntryPolicy.evaluate(target, getPackageName());
         if (decision.isLaunchAllowed()) {
             statusView.setText("目标包名已配置 · 设备行为仍未验证");
         } else {
@@ -106,28 +105,33 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void refreshObservedStatus() {
-        LocalDateTime now = LocalDateTime.now();
+    private void refreshObservedStatus(LocalDateTime now) {
         timeText.setText(ClockText.time(now));
         dateText.setText(ClockText.date(now));
 
         Integer percent = null;
         Boolean charging = null;
-        BatteryManager batteryManager =
-                (BatteryManager) getSystemService(BATTERY_SERVICE);
-        if (batteryManager != null) {
-            int value = batteryManager.getIntProperty(
-                    BatteryManager.BATTERY_PROPERTY_CAPACITY);
-            if (value >= 0 && value <= 100) {
-                percent = value;
+        try {
+            BatteryManager batteryManager =
+                    (BatteryManager) getSystemService(BATTERY_SERVICE);
+            if (batteryManager != null) {
+                int value = batteryManager.getIntProperty(
+                        BatteryManager.BATTERY_PROPERTY_CAPACITY);
+                if (value >= 0 && value <= 100) {
+                    percent = value;
+                }
+                charging = batteryManager.isCharging();
             }
-            charging = batteryManager.isCharging();
+        } catch (RuntimeException ignored) {
+            // Fail soft: a missing or vendor-restricted battery property is UNKNOWN.
+            percent = null;
+            charging = null;
         }
         batteryText.setText(BatteryText.format(percent, charging));
     }
 
     private void handleEntryClick(TargetConfig target) {
-        EntryDecision decision = EntryPolicy.evaluate(target);
+        EntryDecision decision = EntryPolicy.evaluate(target, getPackageName());
         if (!decision.isLaunchAllowed()) {
             feedbackText.setText(decision.getMessage());
             return;

@@ -1,5 +1,5 @@
 == toolchain ==
-build_time_utc=2026-12-26T17:45:05Z
+build_time_utc=2026-12-27T06:12:57Z
 openjdk version "17.0.21.1" 2026-11-17
 OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
 OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
@@ -28,17 +28,28 @@ PASS invalid denied: com.example.maps-extra
 PASS invalid denied: com.example.maps extra
 PASS invalid denied: com.example.maps/evil
 PASS invalid denied: com.example.maps:1
+PASS invalid denied: com.1example.maps
+PASS invalid denied: com.example.1maps
+PASS invalid denied: com.example._private
+PASS invalid denied: package longer than 255
 PASS valid nav allowed
 PASS valid nav ready
 PASS valid nav package
 PASS valid nav message is request only
 PASS valid media allowed
 PASS valid media package
+PASS valid mixed case allowed
+PASS valid mixed case ready
+PASS valid mixed case preserved
 PASS no launch intent denied
 PASS no launch intent reason
 PASS launch failed denied
 PASS launch failed reason
 PASS launch failed message
+PASS self package denied
+PASS self package invalid reason
+PASS self package not forwarded
+PASS null self package does not block other target
 PASS battery null unknown
 PASS battery negative unknown
 PASS battery over 100 unknown
@@ -49,8 +60,12 @@ PASS clock time
 PASS clock date
 PASS leap day time
 PASS leap day date
-CORE_TESTS_TOTAL=39
-CORE_TESTS_PASSED=39
+PASS next minute at exact minute
+PASS next minute at 30s
+PASS next minute subsecond
+PASS next minute end of day
+CORE_TESTS_TOTAL=54
+CORE_TESTS_PASSED=54
 CORE_TESTS_FAILED=0
 == compile resources ==
 == link resources and generate R.java ==
@@ -60,7 +75,7 @@ R_JAVA=/home/user/Doubao/chats/38461911638377730/MG4X-GLOBAL-OPEN-SOURCE-LAB-001
 == package, align, sign ==
 == verify artifact ==
 == sha256 ==
-e32ce6054b18a2d9e55d0a9091270a945f832f6a88ccb32fef0d4350f9651c79  MG4X_CockpitShell_Offline_0.1.0.apk
+d3791aee442ff5045bd34d9516e27453c3ad62a33dab564cd0cbcc6303440aaf  MG4X_CockpitShell_Offline_0.2.0.apk
 == static audit ==
 PASS xml manifest parses
 PASS no uses-permission
@@ -84,6 +99,51 @@ PASS manifest has no CATEGORY_HOME
 PASS manifest has no ROLE_HOME
 PASS navigation target package is empty (DEVICE_UNVERIFIED)
 PASS media target package is empty (DEVICE_UNVERIFIED)
+PASS layout parses
+PASS layout root is fixed vertical LinearLayout
+PASS layout root fitsSystemWindows=true
+PASS layout contains no ScrollView/HorizontalScrollView
+PASS layout contains no WebView
+PASS layout text has no ScrollView token
+PASS layout has no nested weight row for footer? footer is last
+PASS layout id present: root_screen
+PASS layout id present: time_text
+PASS layout id present: date_text
+PASS layout id present: battery_text
+PASS layout id present: entry_row
+PASS layout id present: navigation_card
+PASS layout id present: media_card
+PASS layout id present: navigation_button
+PASS layout id present: media_button
+PASS layout id present: navigation_status
+PASS layout id present: media_status
+PASS layout id present: feedback_text
+PASS layout id present: vehicle_data_text
+PASS layout id present: footer_version
+PASS navigation card width=0dp weight=1
+PASS media card width=0dp weight=1
+PASS cards are equal width and height match_parent
+PASS navigation and media buttons minHeight=64dp dimen
+PASS touch_min_height dimension is 64dp
+PASS secondary descriptions are single-line foldable
+PASS entry status lines allow three lines max
+PASS feedback text is polite live region and max two lines
+PASS vehicle data text references pure status string
+PASS vehicle data status string exact
+PASS footer version is 0.2.0-offline and honest
+PASS no custom return-to-desktop control string
+PASS strings exclude fictional vehicle term: SOC
+PASS source excludes fictional vehicle term: SOC
+PASS strings exclude fictional vehicle term: 续航
+PASS source excludes fictional vehicle term: 续航
+PASS strings exclude fictional vehicle term: 里程
+PASS source excludes fictional vehicle term: 里程
+PASS strings exclude fictional vehicle term: 车速
+PASS source excludes fictional vehicle term: 车速
+PASS strings exclude fictional vehicle term: 挡位
+PASS source excludes fictional vehicle term: 挡位
+PASS strings exclude fictional vehicle term: kWh
+PASS source excludes fictional vehicle term: kWh
 PASS source excludes CATEGORY_HOME
 PASS source excludes ROLE_HOME
 PASS source excludes ACTION_BOOT_COMPLETED
@@ -108,12 +168,16 @@ PASS source excludes QUERY_ALL_PACKAGES
 PASS source excludes startActivityForResult
 PASS source includes no INTERNET permission
 PASS source uses EntryPolicy fail-closed gate
+PASS source passes own package to prevent self-launch loop
 PASS source calls getLaunchIntentForPackage only after policy
+PASS source aligns clock refresh to next minute
+PASS source catches battery runtime failures fail-soft
 PASS no third-party java imports
 PASS aapt2 badging evidence exists
 PASS badging has no uses-permission
 PASS badging has no debug flag
 PASS badging package correct
+PASS badging versionCode 2 and versionName 0.2.0-offline
 PASS badging minSdk 30
 PASS badging targetSdk 30
 PASS badging launchable MainActivity
@@ -122,9 +186,13 @@ PASS merged manifest dump has no service tag
 PASS merged manifest dump has no receiver tag
 PASS merged manifest dump has no provider tag
 PASS merged manifest dump has no uses-permission tag
-PASS apk exists
+PASS core test evidence exists
+PASS core tests record 54 total and 0 failed
+PASS 0.2.0 apk exists
 PASS apk checksum file exists
-STATIC_AUDIT_TOTAL=62
-STATIC_AUDIT_PASSED=62
+PASS apk checksum file matches actual apk bytes
+PASS old 0.1.0 apk is not left in dist
+STATIC_AUDIT_TOTAL=115
+STATIC_AUDIT_PASSED=115
 STATIC_AUDIT_FAILED=0
-DONE: /home/user/Doubao/chats/38461911638377730/MG4X-GLOBAL-OPEN-SOURCE-LAB-001/14-INDEPENDENT-PROTOTYPES/OC-001_COCKPIT_SHELL_V1_OFFLINE/dist/MG4X_CockpitShell_Offline_0.1.0.apk
+DONE: /home/user/Doubao/chats/38461911638377730/MG4X-GLOBAL-OPEN-SOURCE-LAB-001/14-INDEPENDENT-PROTOTYPES/OC-001_COCKPIT_SHELL_V1_OFFLINE/dist/MG4X_CockpitShell_Offline_0.2.0.apk

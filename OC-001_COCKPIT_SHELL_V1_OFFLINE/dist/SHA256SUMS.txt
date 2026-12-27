@@ -1,1 +1,1 @@
-e32ce6054b18a2d9e55d0a9091270a945f832f6a88ccb32fef0d4350f9651c79  MG4X_CockpitShell_Offline_0.1.0.apk
+d3791aee442ff5045bd34d9516e27453c3ad62a33dab564cd0cbcc6303440aaf  MG4X_CockpitShell_Offline_0.2.0.apk

@@ -8,7 +8,7 @@ BUILD_TOOLS="$ANDROID_SDK/build-tools/33.0.1"
 ANDROID_JAR="$ANDROID_SDK/platforms/android-33/android.jar"
 DEBUG_KEYSTORE="${DEBUG_KEYSTORE:-/home/user/.config/.android/debug.keystore}"
 APP_ID="com.mg4x.lab.cockpitshell.offline"
-APK_NAME="MG4X_CockpitShell_Offline_0.1.0.apk"
+APK_NAME="MG4X_CockpitShell_Offline_0.2.0.apk"
 
 BUILD="$ROOT/build"
 DIST="$ROOT/dist"
@@ -48,8 +48,8 @@ echo "== link resources and generate R.java =="
   --java "$BUILD/gen" \
   --min-sdk-version 30 \
   --target-sdk-version 30 \
-  --version-code 1 \
-  --version-name 0.1.0-offline \
+  --version-code 2 \
+  --version-name 0.2.0-offline \
   "$BUILD/res.zip"
 
 R_JAVA="$(find "$BUILD/gen" -name R.java -print -quit)"

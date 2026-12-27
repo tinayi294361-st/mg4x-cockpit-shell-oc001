@@ -1,4 +1,4 @@
-package: name='com.mg4x.lab.cockpitshell.offline' versionCode='1' versionName='0.1.0-offline' platformBuildVersionName='13' platformBuildVersionCode='33' compileSdkVersion='33' compileSdkVersionCodename='13'
+package: name='com.mg4x.lab.cockpitshell.offline' versionCode='2' versionName='0.2.0-offline' platformBuildVersionName='13' platformBuildVersionCode='33' compileSdkVersion='33' compileSdkVersionCodename='13'
 sdkVersion:'30'
 targetSdkVersion:'30'
 application-label:'MG4X Cockpit Shell（离线研究版）'

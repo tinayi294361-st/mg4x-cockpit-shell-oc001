@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MG4X Cockpit Shell（离线研究版）</string>
-    <string name="prototype_badge">离线研究原型 · DEVICE_UNVERIFIED</string>
-    <string name="hero_title">MG4X Cockpit Shell</string>
-    <string name="hero_subtitle">手动启动 · 非 HOME · 不接管原厂桌面</string>
+    <string name="prototype_badge">MG4X Cockpit Shell · 离线研究原型</string>
     <string name="time_label">当前时间</string>
     <string name="time_placeholder">--:--</string>
     <string name="date_placeholder">----年--月--日</string>
-    <string name="status_title">运行边界</string>
+    <string name="status_title">系统状态</string>
+    <string name="battery_placeholder">电量 -- · 未知</string>
     <string name="boundary_text">0 权限 · 无网络 · 无后台服务 · 无持久化</string>
     <string name="launcher_note">系统 Home / 返回键：交给 Android 与原厂桌面处理</string>
+    <string name="vehicle_data_not_connected">车辆数据未接入</string>
     <string name="navigation_title">导航入口</string>
     <string name="navigation_description">仅作为外部地图应用的启动入口</string>
     <string name="navigation_unverified">目标应用待实车确认，不会发起跳转</string>
@@ -19,7 +19,7 @@
     <string name="media_unverified">目标应用待实车确认，不会发起跳转</string>
     <string name="media_button">打开音乐</string>
     <string name="feedback_default">未验证入口保持禁用；不读取导航或媒体状态。</string>
-    <string name="footer_version">版本 0.1.0-offline · 仅离线构建与 JVM 校验 · 不代表实车通过</string>
+    <string name="footer_version">版本 0.2.0-offline · 仅离线构建与 JVM 校验 · 不代表实车通过</string>
     <string name="launch_requested">已发送启动请求（不等于目标应用已打开）</string>
     <string name="launch_failed">启动失败，保持原状态</string>
     <string name="not_installed">未找到已安装的目标应用</string>
